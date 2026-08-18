@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2a2a2e">
+  <title>Squishy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try{
+      var t=localStorage.getItem('squishy-theme');
+      if(t==='system'){document.documentElement.setAttribute('data-theme',window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}
+      else if(t){document.documentElement.setAttribute('data-theme',t);}
+    }catch(e){}
+  </script>
+</head>
+<body>
+  <div id="bg"></div>
+  <canvas id="star-canvas"></canvas>
+  <div id="too-small">
+    <p>Screen too small</p>
+  </div>
+  <div id="image-container">
+    <img id="source-img" src="images/image.png" alt="" draggable="false">
+    <canvas id="warp-canvas"></canvas>
+  </div>
+  <div id="score">0</div>
+  <button id="menu-btn">menu</button>
+  <div id="menu-overlay">
+    <div id="menu-content">
+      <h1 id="menu-title">Squishy</h1>
+      <div class="menu-card">
+        <div class="menu-row">
+          <button class="theme-btn" data-theme="system">System</button>
+          <button class="theme-btn" data-theme="rainbow">Rainbow</button>
+        </div>
+        <div class="menu-row">
+          <button class="theme-btn" data-theme="light">Light</button>
+          <button class="theme-btn" data-theme="dark">Dark</button>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-item" data-setting="hideScore"><span>Score</span><span class="toggle-pill">Visible</span></div>
+        <div class="menu-item" data-setting="disableDrag"><span>Drag</span><span class="toggle-pill">Enabled</span></div>
+        <div class="menu-item" data-setting="vibration"><span>Vibration</span><span class="toggle-pill">Off</span></div>
+        <div class="menu-item" data-setting="parallax"><span>Parallax</span><span class="toggle-pill">Off</span></div>
+        <div class="menu-item" data-setting="trail"><span>Trail</span><span class="toggle-pill">Off</span></div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-row warp-row">
+          <span class="warp-quality-label">Warp</span>
+          <div class="warp-quality-btns">
+            <button class="warp-q-btn" data-quality="off">Off</button>
+            <button class="warp-q-btn" data-quality="low">Low</button>
+            <button class="warp-q-btn" data-quality="high">High</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-item toggleable" id="flip-row">
+          <span>Flip Image</span>
+          <div class="toggle-switch" id="flip-toggle"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="slider-item">
+          <span>Touch Size</span>
+          <input type="range" class="setting-slider" id="slider-touch" min="10" max="80" value="35">
+        </div>
+        <div class="slider-item">
+          <span>Warp Power</span>
+          <input type="range" class="setting-slider" id="slider-warp" min="5" max="50" value="20">
+        </div>
+        <div class="slider-item">
+          <span>Move Power</span>
+          <input type="range" class="setting-slider" id="slider-move" min="5" max="50" value="20">
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-item"><button id="reset-score-btn">Reset Progress</button></div>
+        <div class="menu-item"><button id="reset-defaults-btn">Reset to Defaults</button></div>
+        <div class="menu-item"><button id="close-hide-btn">Close & Hide Menu</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
